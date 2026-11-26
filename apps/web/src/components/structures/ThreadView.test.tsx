@@ -8,7 +8,7 @@ Please see LICENSE files in the repository root for full details.
 
 // @vitest-environment happy-dom
 
-import { vi, describe, it, expect, beforeEach } from "vitest";
+import { vi, describe, it, expect, beforeEach, type Mock } from "vitest";
 import { act, getByTestId, render, type RenderResult, waitFor } from "test-utils-rtl";
 import userEvent from "@testing-library/user-event";
 import {
@@ -26,6 +26,7 @@ import { mockPlatformPeg, getRoomContext, mkMessage, stubClient, untilDispatch }
 import { mkThread } from "test-utils/threads";
 
 import ThreadView from "./ThreadView";
+import TimelinePanel from "./TimelinePanel";
 import MatrixClientContext from "../../contexts/MatrixClientContext";
 import { SDKContextClass } from "../../contexts/SDKContextClass";
 import { Action } from "../../dispatcher/actions";
@@ -214,6 +215,50 @@ describe("ThreadView", () => {
             action: Action.ViewRoom,
             room_id: room.roomId,
             metricsTrigger: undefined,
+        });
+    });
+
+    describe("handles scroll_to_bottom", () => {
+        // jumpToLiveTimeline is an instance field, so capture the mounted panel and replace it there.
+        async function renderWithJumpSpy(): Promise<Mock> {
+            const mount = vi.spyOn(TimelinePanel.prototype, "componentDidMount");
+            await getComponent();
+            const panel = mount.mock.contexts[mount.mock.contexts.length - 1] as TimelinePanel;
+            mount.mockRestore();
+            const jump = vi.fn();
+            panel.jumpToLiveTimeline = jump;
+            return jump;
+        }
+
+        function scrollToBottom(timelineRenderingType: TimelineRenderingType): void {
+            act(() => {
+                dispatcher.dispatch({ action: "scroll_to_bottom", timelineRenderingType }, true);
+            });
+        }
+
+        it("jumps to the live end of the thread for payloads of timelineRenderingType=Thread", async () => {
+            const jump = await renderWithJumpSpy();
+            scrollToBottom(TimelineRenderingType.Thread);
+            expect(jump).toHaveBeenCalledTimes(1);
+        });
+
+        it("ignores payloads for the room timeline", async () => {
+            const jump = await renderWithJumpSpy();
+            scrollToBottom(TimelineRenderingType.Room);
+            expect(jump).not.toHaveBeenCalled();
+        });
+
+        it("jumps to the live end after sending a message from the thread composer", async () => {
+            const mount = vi.spyOn(TimelinePanel.prototype, "componentDidMount");
+            const { container } = await getComponent();
+            const panel = mount.mock.contexts[mount.mock.contexts.length - 1] as TimelinePanel;
+            mount.mockRestore();
+            const jump = vi.fn();
+            panel.jumpToLiveTimeline = jump;
+
+            await sendMessage(container, "Hello world!");
+
+            await waitFor(() => expect(jump).toHaveBeenCalled());
         });
     });
 
