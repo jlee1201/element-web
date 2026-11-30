@@ -82,7 +82,7 @@ allowBuilds:
     "matrix-js-sdk@file:matrix-js-sdk/matrix-js-sdk.tgz": true
     # familee: our SDK fork is a git dependency and builds on install. Pinned to the
     # exact commit, so update this line whenever the SDK pin moves.
-    "matrix-js-sdk@https://codeload.github.com/jlee1201/matrix-js-sdk/tar.gz/d14c3f168e444b49df45540fa8803b67de2605c2": true
+    "matrix-js-sdk@https://codeload.github.com/jlee1201/matrix-js-sdk/tar.gz/43b3b234d4d033110e43f9ba2ac5df222a94cf70": true
     # Installs the CLI, which we do not need
     "@sentry/cli": false
     # Installs nx cloud client, which we do not need
