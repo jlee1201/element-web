@@ -276,9 +276,10 @@ html .mx_RoomListPanel {
  * `.mx_EventTile_line` hover rule in _EventTile.pcss; this extra rule
  * extends the highlight to the FULL message row (avatar + name + timestamp
  * gutter), not just the text column, so the whole card shifts together.
+ * The tile has no data-layout attribute since upstream moved it to CSS
+ * modules, so bubble layout is excluded by its generated class name.
  */
-.mx_EventTile[data-layout="irc"]:hover,
-.mx_EventTile[data-layout="group"]:hover {
+.mx_EventTile[data-testid="event-tile"]:hover:not([class*="_layoutBubble_"]) {
     background-color: var(--timeline-highlights-color);
 }
 
