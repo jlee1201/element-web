@@ -308,7 +308,7 @@ export default class MessageContextMenu extends React.Component<IProps, IState> 
         e.preventDefault();
         const permalink = this.props.permalinkCreator?.forEvent(this.props.mxEvent.getId()!);
         if (!permalink) return;
-        copyPlaintext(permalink);
+        void copyPlainTextToClipboard(permalink);
         this.closeMenu();
     };
 
