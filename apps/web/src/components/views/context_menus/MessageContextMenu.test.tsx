@@ -9,7 +9,7 @@ Please see LICENSE files in the repository root for full details.
 // @vitest-environment happy-dom
 
 import React from "react";
-import { describe, it, expect, beforeEach, afterEach, afterAll, vi, type MockInstance } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, afterAll, vi, type Mock, type MockInstance } from "vitest";
 import { fireEvent, render, type RenderResult, screen, waitFor } from "test-utils-rtl";
 import {
     EventStatus,
@@ -85,20 +85,20 @@ describe("MessageContextMenu", () => {
 
     describe("copy link to message", () => {
         const permalink = "https://matrix.to/#/!room:example.com/$event";
-        // Created per-test: the top-level beforeEach calls jest.resetAllMocks(), which would wipe a shared mock.
-        let permalinkCreator: { forEvent: jest.Mock };
+        // Created per-test: the top-level beforeEach calls vi.resetAllMocks(), which would wipe a shared mock.
+        let permalinkCreator: { forEvent: Mock };
         beforeEach(() => {
-            permalinkCreator = { forEvent: jest.fn().mockReturnValue(permalink) };
+            permalinkCreator = { forEvent: vi.fn().mockReturnValue(permalink) };
         });
 
         it("copies the permalink in one click and closes the menu", async () => {
-            const onFinished = jest.fn();
+            const onFinished = vi.fn();
             createMenuWithContent(createMessageEventContent("hello"), {
                 permalinkCreator: permalinkCreator as any,
                 onFinished,
             });
             await userEvent.click(document.querySelector('a[aria-label="Copy link to message"]')!);
-            expect(copyPlaintext).toHaveBeenCalledWith(permalink);
+            expect(copyPlainTextToClipboard).toHaveBeenCalledWith(permalink);
             expect(onFinished).toHaveBeenCalled();
         });
 
