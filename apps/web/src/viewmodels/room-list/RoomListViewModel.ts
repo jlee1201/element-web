@@ -935,7 +935,9 @@ export class RoomListViewModel
 
     /**
      * Apply sticky room logic to keep the active room at the same position within its section.
-     * When the room list updates, this prevents the selected room from jumping around in the UI.
+     * When the room list updates, this prevents the selected room from dropping down in the UI.
+     * familee: it only sticks when the room would move down; when it would move up (e.g. you
+     * sent a message in it), it takes its sorted position.
      *
      * @param isRoomChange - Whether this update is due to a room change (not a list update)
      * @param roomId - The room ID to apply sticky logic for (can be null/undefined)
