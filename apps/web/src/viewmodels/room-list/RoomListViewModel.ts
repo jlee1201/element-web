@@ -935,7 +935,9 @@ export class RoomListViewModel
 
     /**
      * Apply sticky room logic to keep the active room at the same position within its section.
-     * When the room list updates, this prevents the selected room from jumping around in the UI.
+     * When the room list updates, this prevents the selected room from dropping down in the UI.
+     * familee: it only sticks when the room would move down; when it would move up (e.g. you
+     * sent a message in it), it takes its sorted position.
      *
      * @param isRoomChange - Whether this update is due to a room change (not a list update)
      * @param roomId - The room ID to apply sticky logic for (can be null/undefined)
@@ -962,6 +964,11 @@ export class RoomListViewModel
 
         // If the index within the section hasn't changed, nothing to do
         if (newPosition.indexInSection === oldPosition.indexInSection) return sections;
+
+        // familee: only stick when the active room would drop down (activity in other rooms
+        // pushed them above it). When it rises, e.g. because you just sent a message in it,
+        // let it move so the recency-sorted list reflects your own activity right away.
+        if (newPosition.indexInSection < oldPosition.indexInSection) return sections;
 
         // Find the target section and apply the sticky swap within it
         return sections.map((section) => {
