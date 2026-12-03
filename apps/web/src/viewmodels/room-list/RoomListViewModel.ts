@@ -963,6 +963,11 @@ export class RoomListViewModel
         // If the index within the section hasn't changed, nothing to do
         if (newPosition.indexInSection === oldPosition.indexInSection) return sections;
 
+        // familee: only stick when the active room would drop down (activity in other rooms
+        // pushed them above it). When it rises, e.g. because you just sent a message in it,
+        // let it move so the recency-sorted list reflects your own activity right away.
+        if (newPosition.indexInSection < oldPosition.indexInSection) return sections;
+
         // Find the target section and apply the sticky swap within it
         return sections.map((section) => {
             // Different section - no change

@@ -489,7 +489,7 @@ describe("RoomListViewModel", () => {
     });
 
     describe("Sticky room behavior", () => {
-        it("should keep selected room at same index when room list updates", async () => {
+        it("should keep selected room at same index when other activity pushes it down", async () => {
             viewModel = new RoomListViewModel({
                 client: matrixClient,
                 spaceStore: SDKContextClass.instance.spaceStore,
@@ -506,10 +506,10 @@ describe("RoomListViewModel", () => {
             await flushPromises();
             expect(viewModel.getSnapshot().roomListState.activeRoomIndex).toBe(1);
 
-            // Simulate room list update that would move room2 to front
+            // Simulate room list update where room3 gets activity and would push room2 down
             vi.spyOn(RoomListStoreV3.instance, "getSortedRoomsInActiveSpace").mockReturnValue({
                 spaceId: "home",
-                sections: [{ tag: CHATS_TAG, rooms: [room2, room1, room3] }], // room2 moved to front
+                sections: [{ tag: CHATS_TAG, rooms: [room3, room1, room2] }],
             });
 
             RoomListStoreV3.instance.emit(RoomListStoreV3Event.ListsUpdate);
@@ -517,6 +517,37 @@ describe("RoomListViewModel", () => {
             // Active room should still be at index 1 (sticky behavior)
             expect(viewModel.getSnapshot().roomListState.activeRoomIndex).toBe(1);
             expect(viewModel.getSnapshot().sections[0].roomIds[1]).toBe("!room2:server");
+        });
+
+        it("should let the selected room move up when it gets newer activity (e.g. you sent a message)", async () => {
+            viewModel = new RoomListViewModel({
+                client: matrixClient,
+                spaceStore: SDKContextClass.instance.spaceStore,
+                roomViewStore: SDKContextClass.instance.roomViewStore,
+            });
+
+            vi.spyOn(SDKContextClass.instance.roomViewStore, "getRoomId").mockReturnValue("!room2:server");
+            dispatcher.dispatch({
+                action: Action.ActiveRoomChanged,
+                newRoomId: "!room2:server",
+            });
+
+            await flushPromises();
+            expect(viewModel.getSnapshot().roomListState.activeRoomIndex).toBe(1);
+
+            vi.spyOn(RoomListStoreV3.instance, "getSortedRoomsInActiveSpace").mockReturnValue({
+                spaceId: "home",
+                sections: [{ tag: CHATS_TAG, rooms: [room2, room1, room3] }], // room2 moved to front
+            });
+
+            RoomListStoreV3.instance.emit(RoomListStoreV3Event.ListsUpdate);
+
+            expect(viewModel.getSnapshot().roomListState.activeRoomIndex).toBe(0);
+            expect(viewModel.getSnapshot().sections[0].roomIds).toEqual([
+                "!room2:server",
+                "!room1:server",
+                "!room3:server",
+            ]);
         });
 
         it("should not apply sticky behavior when user changes rooms", async () => {
