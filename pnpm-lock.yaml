@@ -197,8 +197,8 @@ catalogs:
       specifier: npm:typescript@7.0.2
       version: 7.0.2
     '@vector-im/compound-design-tokens':
-      specifier: 11.3.0
-      version: 11.3.0
+      specifier: github:jlee1201/compound-design-tokens-familee#v11.3.0-familee.1
+      version: git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed
     '@vector-im/compound-web':
       specifier: 10.8.0
       version: 10.8.0
@@ -508,7 +508,7 @@ importers:
         version: 7.29.16
       '@element-hq/element-call-component':
         specifier: 0.30.2
-        version: 0.30.2(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.8.0)(react-dom@19.3.1)(react@19.3.1)
+        version: 0.30.2(@vector-im/compound-design-tokens@git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed)(@vector-im/compound-web@10.8.0)(react-dom@19.3.1)(react@19.3.1)
       '@element-hq/element-web-module-api':
         specifier: workspace:*
         version: link:../../packages/module-api
@@ -521,9 +521,15 @@ importers:
       '@fontsource/fira-code':
         specifier: ^5
         version: 5.3.0
+      '@fontsource/fraunces':
+        specifier: ^5
+        version: 5.3.2
       '@fontsource/inter':
         specifier: 'catalog:'
         version: 5.3.0
+      '@fontsource/jetbrains-mono':
+        specifier: ^5
+        version: 5.3.1
       '@formatjs/intl-segmenter':
         specifier: ^12.0.0
         version: 12.3.4
@@ -538,10 +544,10 @@ importers:
         version: 11.20.0
       '@vector-im/compound-design-tokens':
         specifier: 'catalog:'
-        version: 11.3.0(@types/react@19.3.3)(react@19.3.1)
+        version: git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed(@types/react@19.3.3)(react@19.3.1)
       '@vector-im/compound-web':
         specifier: 'catalog:'
-        version: 10.8.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.3)(@vector-im/compound-design-tokens@11.3.0)(react-dom@19.3.1)(react@19.3.1)
+        version: 10.8.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.3)(@vector-im/compound-design-tokens@git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed)(react-dom@19.3.1)(react@19.3.1)
       '@vector-im/matrix-wysiwyg':
         specifier: 2.40.0
         version: 2.40.0(patch_hash=7bdf6150f2905bc2f055a6bcaa7b9d78fa7ffde82e800bcc454ac7b0096bd65e)(react@19.3.1)
@@ -630,8 +636,8 @@ importers:
         specifier: ^1.0.3
         version: 1.0.3
       matrix-js-sdk:
-        specifier: 45.4.0
-        version: 45.4.0
+        specifier: github:jlee1201/matrix-js-sdk#v45.4.0-familee.1
+        version: https://codeload.github.com/jlee1201/matrix-js-sdk/tar.gz/b28ec31f3bad7574854ffadbc059be9a03a0c188
       matrix-widget-api:
         specifier: ^1.20.0
         version: 1.20.0
@@ -1367,7 +1373,7 @@ importers:
         version: 3.14.29(react-dom@19.3.1)(react@19.3.1)
       '@vector-im/compound-design-tokens':
         specifier: 'catalog:'
-        version: 11.3.0(@types/react@19.3.3)(react@19.3.1)
+        version: git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed(@types/react@19.3.3)(react@19.3.1)
       classnames:
         specifier: ^2.5.1
         version: 2.5.1
@@ -1482,7 +1488,7 @@ importers:
         version: typescript@7.0.2
       '@vector-im/compound-web':
         specifier: 'catalog:'
-        version: 10.8.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.3)(@vector-im/compound-design-tokens@11.3.0)(react-dom@19.3.1)(react@19.3.1)
+        version: 10.8.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.3)(@vector-im/compound-design-tokens@git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed)(react-dom@19.3.1)(react@19.3.1)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
         version: 6.3.1(vite@8.4.0)
@@ -2807,6 +2813,7 @@ packages:
 
   '@element-hq/element-call-component@0.30.2':
     resolution: {integrity: sha512-+Y7S3/qrHyWudbi8B9sf8G22Bhuq/xrnRVtUi1bnejtpRrt3+85jKd8FdIcmgLpo3IVrLKGu6W9RCaciixkqcg==}
+    version: 0.30.2
     peerDependencies:
       '@vector-im/compound-design-tokens': ^11.0.0
       '@vector-im/compound-web': ^10.5.0
@@ -3148,11 +3155,17 @@ packages:
   '@fontsource/fira-code@5.3.0':
     resolution: {integrity: sha512-EJL968RJRkakubAj/coU8pSUaeTE5UNoRjtzAr6kGiSZ3jWuN8/AKWHwym/PFUaQL1q7IL/H+EXs4358YhrTBQ==}
 
+  '@fontsource/fraunces@5.3.2':
+    resolution: {integrity: sha512-l14CWHpshd4LpLBQKL9EqVq7i7MD3ku3VZHjmSuH5UVaGSA6jl1zEWoNroEuRslzJHOcoP8CIz8zOru+5oWReQ==}
+
   '@fontsource/inconsolata@5.3.0':
     resolution: {integrity: sha512-12UZvQzR9rcgFv1Wb2vy9NvMqleh4fVZ9W5Ww/S3CamaRLeUfCkfXersbiqcyCkH82etGTTRyHd5cJYDJ2W27w==}
 
   '@fontsource/inter@5.3.0':
     resolution: {integrity: sha512-RofMylZmjlJEfELXeNHFWBRcSs75rGU/6bV2S2jfnvv/3rPXPGe0LgUJTklcHZ9lM4OZmAVFhcJPnACfb91A3g==}
+
+  '@fontsource/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -6539,8 +6552,27 @@ packages:
       react:
         optional: true
 
+  '@vector-im/compound-design-tokens@git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed':
+    resolution: {commit: 5b4453a7b124c4bee22b3990d023f76387d67eed, repo: https://github.com/jlee1201/compound-design-tokens-familee.git, type: git}
+    version: 11.3.0
+    peerDependencies:
+      '@adobe/leonardo-contrast-colors': ^1.0.0
+      '@types/react': ^19.2.10
+      chroma-js: ^3.0.0
+      react: ^17 || ^18 || ^19.0.0
+    peerDependenciesMeta:
+      '@adobe/leonardo-contrast-colors':
+        optional: true
+      '@types/react':
+        optional: true
+      chroma-js:
+        optional: true
+      react:
+        optional: true
+
   '@vector-im/compound-web@10.8.0':
     resolution: {integrity: sha512-DSrAiTVAtrg0+3IwY5oguhWDdZ1m+96O/bySxF0St7+TNP7L6fvzc80QFNUmJtNUTMSgNFcbvEEPtvksi0w3fQ==}
+    version: 10.8.0
     peerDependencies:
       '@fontsource/inconsolata': ^5
       '@fontsource/inter': ^5
@@ -8826,6 +8858,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@14.0.6:
     resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
@@ -9677,8 +9710,9 @@ packages:
   matrix-events-sdk@0.0.1:
     resolution: {integrity: sha512-1QEOsXO+bhyCroIe2/A5OwaxHvBm7EsSQ46DEDn8RBIfQwN5HWBpFvyWWR4QY0KHPPnnJdI99wgRiAl7Ad5qaA==}
 
-  matrix-js-sdk@45.4.0:
-    resolution: {integrity: sha512-gwOHtDC8jMfxj/aHxYXwMhEO8mY7gDsOYrQwf+z7872W6/rMwgHgvsNygA+oFqTkhrKe/8aJWJ49hshScht59w==}
+  matrix-js-sdk@https://codeload.github.com/jlee1201/matrix-js-sdk/tar.gz/b28ec31f3bad7574854ffadbc059be9a03a0c188:
+    resolution: {gitHosted: true, integrity: sha512-H/Dd3/J7M9ZHR173EB2waEgpxLkhOrFFJnwEK1cbQdG29+Vy0np7ryzz0VwVezuKQYo8Zx4yAYs51+ULrZZ9uw==, tarball: https://codeload.github.com/jlee1201/matrix-js-sdk/tar.gz/b28ec31f3bad7574854ffadbc059be9a03a0c188}
+    version: 45.4.0
     engines: {node: '>=22.0.0'}
 
   matrix-web-i18n@3.6.0:
@@ -15154,10 +15188,10 @@ snapshots:
       - supports-color
     optional: true
 
-  '@element-hq/element-call-component@0.30.2(@vector-im/compound-design-tokens@11.3.0)(@vector-im/compound-web@10.8.0)(react-dom@19.3.1)(react@19.3.1)':
+  '@element-hq/element-call-component@0.30.2(@vector-im/compound-design-tokens@git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed)(@vector-im/compound-web@10.8.0)(react-dom@19.3.1)(react@19.3.1)':
     dependencies:
-      '@vector-im/compound-design-tokens': 11.3.0(@types/react@19.3.3)(react@19.3.1)
-      '@vector-im/compound-web': 10.8.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.3)(@vector-im/compound-design-tokens@11.3.0)(react-dom@19.3.1)(react@19.3.1)
+      '@vector-im/compound-design-tokens': git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed(@types/react@19.3.3)(react@19.3.1)
+      '@vector-im/compound-web': 10.8.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.3)(@vector-im/compound-design-tokens@git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed)(react-dom@19.3.1)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
@@ -15460,9 +15494,13 @@ snapshots:
 
   '@fontsource/fira-code@5.3.0': {}
 
+  '@fontsource/fraunces@5.3.2': {}
+
   '@fontsource/inconsolata@5.3.0': {}
 
   '@fontsource/inter@5.3.0': {}
+
+  '@fontsource/jetbrains-mono@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
@@ -18469,6 +18507,11 @@ snapshots:
       '@types/react': 19.3.3
       react: 19.3.1
 
+  '@vector-im/compound-design-tokens@git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed(@types/react@19.3.3)(react@19.3.1)':
+    optionalDependencies:
+      '@types/react': 19.3.3
+      react: 19.3.1
+
   '@vector-im/compound-web@10.8.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.3)(@vector-im/compound-design-tokens@11.3.0)(react-dom@19.3.1)(react@19.3.1)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.3.1)(react@19.3.1)
@@ -18482,6 +18525,28 @@ snapshots:
       '@radix-ui/react-separator': 1.1.16(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
       '@radix-ui/react-slot': 1.5.0(@types/react@19.3.3)(react@19.3.1)
       '@vector-im/compound-design-tokens': 11.3.0(@types/react@19.3.3)(react@19.3.1)
+      classnames: 2.5.1
+      react: 19.3.1
+      vaul: 1.1.2(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+    transitivePeerDependencies:
+      - '@types/react-dom'
+      - react-dom
+
+  '@vector-im/compound-web@10.8.0(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.3)(@vector-im/compound-design-tokens@git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed)(react-dom@19.3.1)(react@19.3.1)':
+    dependencies:
+      '@floating-ui/react': 0.27.20(react-dom@19.3.1)(react@19.3.1)
+      '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1)(react@19.3.1)
+      '@fontsource/inconsolata': 5.3.0
+      '@fontsource/inter': 5.3.0
+      '@radix-ui/react-context-menu': 2.3.8(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
+      '@radix-ui/react-dropdown-menu': 2.1.25(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
+      '@radix-ui/react-form': 0.3.0(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
+      '@radix-ui/react-progress': 1.1.17(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
+      '@radix-ui/react-separator': 1.1.16(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.0(@types/react@19.3.3)(react@19.3.1)
+      '@vector-im/compound-design-tokens': git+https://github.com/jlee1201/compound-design-tokens-familee.git#5b4453a7b124c4bee22b3990d023f76387d67eed(@types/react@19.3.3)(react@19.3.1)
       classnames: 2.5.1
       react: 19.3.1
       vaul: 1.1.2(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)
@@ -22197,7 +22262,7 @@ snapshots:
 
   matrix-events-sdk@0.0.1: {}
 
-  matrix-js-sdk@45.4.0:
+  matrix-js-sdk@https://codeload.github.com/jlee1201/matrix-js-sdk/tar.gz/b28ec31f3bad7574854ffadbc059be9a03a0c188:
     dependencies:
       '@babel/runtime': 8.0.7
       '@matrix-org/matrix-sdk-crypto-wasm': 19.3.1
