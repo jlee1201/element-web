@@ -549,11 +549,12 @@ describe("RoomListViewModel", () => {
         it("should let the selected room move up when it gets newer activity (e.g. you sent a message)", async () => {
             viewModel = new RoomListViewModel({
                 client: matrixClient,
-                spaceStore: SDKContextClass.instance.spaceStore,
-                roomViewStore: SDKContextClass.instance.roomViewStore,
+                spaceStore: sdkContext.spaceStore,
+                roomViewStore: sdkContext.roomViewStore,
+                roomListStore: sdkContext.roomListStore,
             });
 
-            vi.spyOn(SDKContextClass.instance.roomViewStore, "getRoomId").mockReturnValue("!room2:server");
+            vi.spyOn(sdkContext.roomViewStore, "getRoomId").mockReturnValue("!room2:server");
             dispatcher.dispatch({
                 action: Action.ActiveRoomChanged,
                 newRoomId: "!room2:server",
@@ -562,12 +563,12 @@ describe("RoomListViewModel", () => {
             await flushPromises();
             expect(viewModel.getSnapshot().roomListState.activeRoomIndex).toBe(1);
 
-            vi.spyOn(RoomListStoreV3.instance, "getSortedRoomsInActiveSpace").mockReturnValue({
+            vi.spyOn(sdkContext.roomListStore, "getSortedRoomsInActiveSpace").mockReturnValue({
                 spaceId: "home",
                 sections: [{ tag: CHATS_TAG, rooms: [room2, room1, room3] }], // room2 moved to front
             });
 
-            RoomListStoreV3.instance.emit(RoomListStoreV3Event.ListsUpdate);
+            sdkContext.roomListStore.emit(RoomListStoreV3Event.ListsUpdate);
 
             expect(viewModel.getSnapshot().roomListState.activeRoomIndex).toBe(0);
             expect(viewModel.getSnapshot().sections[0].roomIds).toEqual([
